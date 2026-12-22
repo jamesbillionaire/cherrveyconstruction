@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { HomeHero } from "./home-hero";
-import { Credentials, Photo, ProjectCta, ProjectTile, TextLink } from "./shared";
+import { Credentials, Photo, ProjectCta, ProjectList, TextLink } from "./shared";
 import { families, photos } from "@/lib/construction";
 import { getFeaturedProjects } from "@/lib/projects";
 
@@ -59,11 +59,7 @@ export function ConstructionHome() {
           </div>
           <TextLink href="/projects">All projects</TextLink>
         </div>
-        <div className="cs-grid">
-          {getFeaturedProjects().map((project) => (
-            <ProjectTile project={project} key={project.slug} />
-          ))}
-        </div>
+        <ProjectList projects={getFeaturedProjects()} />
       </section>
       <ProjectCta />
     </main>

@@ -151,8 +151,7 @@ body {
 }
 .cs-btn svg,
 .cs-link svg,
-.cs-family > svg,
-.cs-project-body svg:last-child {
+.cs-family > svg {
   transition: transform 0.24s;
 }
 .cs-btn:hover svg,
@@ -528,7 +527,6 @@ body {
   gap: clamp(18px, 2vw, 32px);
 }
 .cs-family,
-.cs-project,
 .cs-story .cs-photo,
 .cs-service .cs-photo,
 .cs-job .cs-photo,
@@ -578,17 +576,14 @@ body {
   max-width: 34ch;
   line-height: 1.55;
 }
-.cs-family img,
-.cs-project img {
+.cs-family img {
   transition: transform 0.55s ease;
 }
 @media (hover: hover) {
-  .cs-family:hover img,
-  .cs-project:hover img {
+  .cs-family:hover img {
     transform: scale(1.045);
   }
-  .cs-family:hover > svg,
-  .cs-project:hover .cs-project-body svg:last-child {
+  .cs-family:hover > svg {
     transform: translate(3px, -3px);
   }
 }
@@ -624,65 +619,151 @@ body {
 .cs-scope .cs-link {
   margin-top: 20px;
 }
-.cs-project {
-  border: 1px solid var(--line);
+/* Shared portfolio index */
+.cs-project-list {
+  border-block: 1px solid #bbc8da;
+}
+.cs-project-list li + li {
+  border-top: 1px solid var(--line);
+}
+.cs-project-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: clamp(20px, 2vw, 34px);
+  padding: clamp(24px, 2vw, 34px) 0;
+}
+.cs-project-icon,
+.cs-project-open {
+  display: grid;
+  place-items: center;
+}
+.cs-project-icon {
+  height: 60px;
+  width: 60px;
+  background: #eff4fc;
+  border-radius: 4px;
+  color: var(--blue);
+}
+.cs-paper .cs-project-icon {
   background: white;
 }
-.cs-project a {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+.cs-project-icon svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.6;
 }
-.cs-project:focus-within {
-  outline: 3px solid var(--blue);
-  outline-offset: 3px;
+.cs-project-name h3 {
+  font-size: clamp(1.23rem, 1.8vw, 1.73rem);
+  transition: color 0.2s;
 }
-.cs-project .cs-photo {
-  aspect-ratio: 1.72;
+.cs-project-name p {
+  color: var(--muted);
+  line-height: 1.5;
+  font-weight: 550;
+  font-size: 0.94rem;
+  margin-top: 6px;
 }
-.cs-project-body {
-  padding: clamp(20px, 1.9vw, 32px);
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-.cs-project-body p {
-  font-size: 0.82rem;
-  font-weight: 750;
-  color: var(--blue);
-  line-height: 1.55;
-}
-.cs-project-body h3 {
-  margin: 10px 0 22px;
-  text-wrap: pretty;
-}
-.cs-project a:hover h3 {
-  color: var(--blue);
-}
-.cs-project-body > div {
+.cs-project-meta,
+.cs-project-meta span {
   display: flex;
   align-items: center;
-  gap: 7px;
+}
+.cs-project-meta {
+  font-size: 0.9rem;
   line-height: 1.45;
-  margin-top: auto;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-  font-weight: 600;
+  font-weight: 650;
   color: var(--muted);
-  font-size: 0.84rem;
+  gap: clamp(16px, 3vw, 54px);
 }
-.cs-project-body span {
-  color: #9cabc0;
-  padding-inline: 4px;
+.cs-project-meta span {
+  gap: 8px;
+  min-width: 10.5em;
 }
-.cs-project-body svg:first-child {
-  width: 16px;
+.cs-project-meta svg {
+  width: 17px;
+  height: 17px;
+  color: var(--blue);
 }
-.cs-project-body svg:last-child {
-  margin-left: auto;
-  width: 23px;
-  height: 23px;
-  color: var(--red);
+.cs-project-meta time {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  font-weight: 750;
+}
+.cs-project-open {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #cbd5e4;
+  color: var(--action);
+  border-radius: 50%;
+  transition:
+    color 0.2s,
+    background 0.2s,
+    border-color 0.2s;
+}
+.cs-project-row:is(:hover, :focus-visible) h3 {
+  color: var(--blue);
+}
+.cs-project-row:is(:hover, :focus-visible) .cs-project-open {
+  background: var(--action);
+  border-color: var(--action);
+  color: white;
+}
+@media (max-width: 959px) {
+  .cs-project-row {
+    grid-template-columns: auto 1fr auto;
+    column-gap: 18px;
+    row-gap: 11px;
+  }
+  .cs-project-meta {
+    grid-column: 2;
+    gap: 14px;
+    font-size: 0.82rem;
+  }
+  .cs-project-meta span {
+    min-width: 0;
+    gap: 5px;
+  }
+  .cs-project-meta time {
+    border-left: 1px solid #c0cbda;
+    padding-left: 14px;
+  }
+  .cs-project-open {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+  .cs-project-icon {
+    grid-row: 1 / 3;
+    width: 52px;
+    height: 52px;
+  }
+}
+@media (max-width: 599px) {
+  .cs-project-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 13px 16px;
+  }
+  .cs-project-icon {
+    display: none;
+  }
+  .cs-project-name h3 {
+    font-size: 1.22rem;
+    text-wrap: pretty;
+  }
+  .cs-project-name p {
+    font-size: 0.855rem;
+  }
+  .cs-project-open {
+    grid-column: 2;
+    grid-row: 1;
+    width: 37px;
+    height: 37px;
+    align-self: start;
+  }
+  .cs-project-meta {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
 }
 .cs-cta {
   background: var(--navy);
@@ -779,7 +860,6 @@ body {
 .cs-purpose p:not(.cs-eyebrow),
 .cs-service p,
 .cs-scope li,
-.cs-note,
 .cs-contact h1 + p,
 .cs-form-title p,
 .cs-email-draft p {
@@ -917,29 +997,6 @@ body {
 }
 .cs-service:target h2 {
   color: var(--navy);
-}
-.cs-note {
-  max-width: 360px;
-  font-size: 0.93rem;
-}
-.cs-portfolio {
-  row-gap: 32px;
-}
-.cs-portfolio .cs-project:nth-child(-n + 2) {
-  grid-column: span 3;
-}
-.cs-portfolio {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-.cs-portfolio .cs-project {
-  grid-column: span 2;
-}
-.cs-portfolio .cs-project:nth-child(-n + 2) h3,
-.cs-pair h3 {
-  font-size: clamp(1.45rem, 2.1vw, 2rem);
-}
-.cs-pair {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .cs-job {
   padding-block: clamp(54px, 5vw, 85px);
@@ -1342,25 +1399,11 @@ body {
   .cs-family > span {
     top: 17px;
   }
-  .cs-family h3,
-  .cs-project-body h3 {
+  .cs-family h3 {
     font-size: 1.23rem;
   }
   .cs-family p {
     font-size: 0.86rem;
-  }
-  .cs-project-body {
-    padding: 16px;
-  }
-  .cs-project-body > div {
-    font-size: 0.73rem;
-    gap: 4px;
-  }
-  .cs-project-body p {
-    font-size: 0.75rem;
-  }
-  .cs-project-body svg:last-child {
-    width: 19px;
   }
   .cs-process ol {
     grid-template-columns: repeat(2, 1fr);
@@ -1411,9 +1454,6 @@ body {
   }
   .cs-job h1 {
     font-size: 2.25rem;
-  }
-  .cs-note {
-    max-width: 280px;
   }
   .cs-cta .cs-btn {
     flex: none;
@@ -1588,10 +1628,7 @@ body {
   .cs-family > span {
     top: 23px;
   }
-  .cs-family h3,
-  .cs-project-body h3,
-  .cs-portfolio .cs-project:nth-child(-n + 2) h3,
-  .cs-pair h3 {
+  .cs-family h3 {
     font-size: 1.48rem;
   }
   .cs-family p {
@@ -1624,19 +1661,6 @@ body {
   .cs-story .cs-link,
   .cs-service .cs-link {
     margin-top: 12px;
-  }
-  .cs-project-body {
-    padding: 22px;
-  }
-  .cs-project-body p {
-    font-size: 0.795rem;
-  }
-  .cs-project-body > div {
-    font-size: 0.84rem;
-    gap: 7px;
-  }
-  .cs-project-body svg:last-child {
-    width: 22px;
   }
   .cs-cta .cs-wrap {
     padding-block: 48px;
@@ -1746,13 +1770,6 @@ body {
   .cs-service + .cs-service {
     margin-top: 30px;
     padding-top: 36px;
-  }
-  .cs-note {
-    max-width: 100%;
-  }
-  .cs-portfolio .cs-project,
-  .cs-portfolio .cs-project:nth-child(-n + 2) {
-    grid-column: auto;
   }
   .cs-job {
     padding-block: 32px;

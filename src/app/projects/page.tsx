@@ -1,4 +1,4 @@
-import { InnerHero, ProjectCta, ProjectTile } from "@/components/construction/shared";
+import { InnerHero, ProjectCta, ProjectList } from "@/components/construction/shared";
 import { photos } from "@/lib/construction";
 import { projects } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";
@@ -25,15 +25,8 @@ export default function ProjectsPage() {
             <p className="cs-eyebrow">Project portfolio</p>
             <h2>Public sector work</h2>
           </div>
-          <p className="cs-note">
-            Photos illustrate the type of work. Each project lists the client, location and scope.
-          </p>
         </div>
-        <div className="cs-grid cs-portfolio">
-          {projects.map((project) => (
-            <ProjectTile key={project.slug} project={project} />
-          ))}
-        </div>
+        <ProjectList projects={projects} />
       </section>
       <ProjectCta />
     </main>

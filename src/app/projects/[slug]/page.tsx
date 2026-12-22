@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, Check } from "lucide-react";
 import { notFound } from "next/navigation";
-import { Photo, ProjectCta, ProjectTile, TextLink } from "@/components/construction/shared";
+import { Photo, ProjectCta, ProjectList, TextLink } from "@/components/construction/shared";
 import { projectPhotos, projectTitles } from "@/lib/construction";
 import { getProject, getRelatedProjects, PROJECT_SLUGS } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";
@@ -103,11 +103,7 @@ export default async function ProjectPage({ params }: Props) {
             <h2>More projects</h2>
             <TextLink href="/projects">All projects</TextLink>
           </div>
-          <div className="cs-grid cs-pair">
-            {related.map((p) => (
-              <ProjectTile project={p} key={p.slug} />
-            ))}
-          </div>
+          <ProjectList projects={related} />
         </div>
       </section>
       <ProjectCta />

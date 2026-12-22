@@ -3,7 +3,12 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
+  Cable,
+  Cctv,
   ChevronRight,
+  Network,
+  Router,
+  Server,
   MapPin,
   ShieldCheck,
   CalendarDays,
@@ -11,8 +16,8 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { site } from "@/lib/company";
-import { projectPhotos, projectTitles, type SitePhoto } from "@/lib/construction";
-import { projectPath, type Project } from "@/lib/projects";
+import { projectTitles, type SitePhoto } from "@/lib/construction";
+import { projectPath, type Project, type ProjectSlug } from "@/lib/projects";
 
 export function TextLink({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -102,24 +107,44 @@ export function Credentials() {
   );
 }
 
-export function ProjectTile({ project }: { project: Project }) {
+const projectIcons = {
+  "csc-network-rehabilitation": Network,
+  "ppa-structured-cabling": Cable,
+  "dti-cctv-it-room": Cctv,
+  "ppa-data-room": Server,
+  "emb-region-ix-data-network": Router,
+} satisfies Record<ProjectSlug, typeof Network>;
+
+export function ProjectList({ projects }: { projects: Project[] }) {
   return (
-    <article className="cs-project">
-      <Link href={projectPath(project.slug)}>
-        <Photo photo={projectPhotos[project.slug]} project />
-        <div className="cs-project-body">
-          <p>{project.clientShort}</p>
-          <h3>{projectTitles[project.slug]}</h3>
-          <div>
-            <MapPin aria-hidden="true" />
-            {project.city}
-            <span> / </span>
-            {project.year}
-            <ArrowUpRight aria-hidden="true" />
-          </div>
-        </div>
-      </Link>
-    </article>
+    <ul className="cs-project-list">
+      {projects.map((project) => {
+        const Icon = projectIcons[project.slug];
+        return (
+          <li key={project.slug}>
+            <Link className="cs-project-row" href={projectPath(project.slug)}>
+              <span className="cs-project-icon" aria-hidden="true">
+                <Icon />
+              </span>
+              <div className="cs-project-name">
+                <h3>{projectTitles[project.slug]}</h3>
+                <p>{project.clientShort}</p>
+              </div>
+              <div className="cs-project-meta">
+                <span>
+                  <MapPin aria-hidden="true" />
+                  {project.city}
+                </span>
+                <time dateTime={project.year}>{project.year}</time>
+              </div>
+              <span className="cs-project-open" aria-hidden="true">
+                <ArrowUpRight />
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
