@@ -53,6 +53,14 @@ try {
         assert(images > 0, "Temporary imagery is missing");
         assert.equal(await page.locator("main :is(.cs-hero-image, .cs-inner-image) img").count(), 1, "Missing main page header photo");
       }
+      if (route === "/services/") {
+        assert.equal(await page.locator("main img").count(), 1, "Only the Services banner should have a photo");
+        assert.equal(await page.locator(".cs-service").count(), 6);
+        assert.equal(await page.locator(".cs-service .cs-link").count(), 6);
+      }
+      if (route === "/" || route === "/services/") {
+        assert.equal(await page.locator(":is(.cs-service, .cs-family) :is(img, picture, figure)").count(), 0, "Service descriptions must remain photo-free");
+      }
       if (route === "/" || route.startsWith("/projects/")) {
         const expected = route === "/" ? 3 : route === "/projects/" ? 5 : 2;
         const list = page.locator("main .cs-project-list");

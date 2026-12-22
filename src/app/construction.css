@@ -74,8 +74,6 @@ body {
   padding-block: var(--section);
 }
 .cs-eyebrow,
-.cs-num,
-.cs-family > span,
 .cs-process li span,
 .cs-services nav a span,
 .cs-facts dt,
@@ -516,63 +514,52 @@ body {
 }
 .cs-family,
 .cs-story .cs-photo,
-.cs-service .cs-photo,
 .cs-contact .cs-photo {
   border-radius: 5px;
   overflow: hidden;
 }
 .cs-family {
-  position: relative;
-  display: flex;
-  align-items: end;
-  isolation: isolate;
-  aspect-ratio: 0.99;
-  min-height: 320px;
-  padding: clamp(22px, 2.25vw, 38px);
-  background: var(--ink);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto 1fr;
+  align-items: start;
+  background: var(--paper);
+  border-top: 3px solid var(--blue);
+  padding: clamp(22px, 2.2vw, 36px);
+  transition:
+    background 0.2s,
+    border-color 0.2s;
 }
-.cs-family .cs-photo,
-.cs-family:after {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+.cs-family .cs-family-icon {
+  width: 38px;
+  height: 38px;
+  color: var(--navy);
+  stroke-width: 1.55;
 }
-.cs-family:after {
-  content: "";
-  background: linear-gradient(0deg, #040e26f5, #051633bf 30%, #05163321 74%, #0516337a);
+.cs-family > svg:last-of-type {
+  color: var(--action);
+  height: 24px;
+  width: 24px;
 }
-.cs-family > span,
-.cs-family > svg {
-  position: absolute;
-  top: 26px;
-  color: white;
-  font-size: 0.94rem;
-}
-.cs-family > svg {
-  right: 26px;
-  width: 26px;
-  height: 26px;
+.cs-family h3,
+.cs-family p {
+  grid-column: 1/-1;
 }
 .cs-family h3 {
-  font-size: clamp(1.42rem, 1.95vw, 2rem);
+  margin-top: 30px;
+  font-size: clamp(1.36rem, 1.85vw, 1.85rem);
 }
 .cs-family p {
-  margin-top: 12px;
-  font-size: 0.975rem;
-  color: #f3f6fe;
-  max-width: 34ch;
+  margin-top: 10px;
+  color: var(--muted);
   line-height: 1.55;
 }
-.cs-family img {
-  transition: transform 0.55s ease;
+.cs-family:is(:hover, :focus-visible) {
+  background: #ecf2fb;
+  border-color: var(--action);
 }
-@media (hover: hover) {
-  .cs-family:hover img {
-    transform: scale(1.045);
-  }
-  .cs-family:hover > svg {
-    transform: translate(3px, -3px);
-  }
+.cs-family:is(:hover, :focus-visible) > svg:last-of-type {
+  transform: translate(3px, -3px);
 }
 .cs-feature {
   position: relative;
@@ -600,7 +587,6 @@ body {
 }
 .cs-feature .cs-link,
 .cs-story .cs-link,
-.cs-service .cs-link,
 .cs-scope .cs-link {
   margin-top: 20px;
 }
@@ -942,8 +928,7 @@ body {
 .cs-services nav a:last-child {
   border-bottom: 1px solid var(--line);
 }
-.cs-services nav a span,
-.cs-num {
+.cs-services nav a span {
   color: #bf3027;
   font-size: 0.8rem;
   letter-spacing: 0.08em;
@@ -958,27 +943,49 @@ body {
 }
 .cs-service {
   display: grid;
-  grid-template-columns: 40% minmax(0, 1fr);
-  gap: 5%;
-  align-items: center;
-  scroll-margin-top: 28px;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(20px, 2vw, 34px);
+  align-items: start;
+  scroll-margin-top: 30px;
 }
 .cs-service + .cs-service {
-  margin-top: 48px;
+  margin-top: 32px;
   border-top: 1px solid var(--line);
-  padding-top: 48px;
+  padding-top: 40px;
   scroll-margin-top: 0;
 }
-.cs-service .cs-photo {
-  min-height: 290px;
-  align-self: stretch;
+.cs-service-symbol {
+  display: grid;
+  place-items: center;
+  grid-row: 1/4;
+  width: 60px;
+  height: 60px;
+  border-radius: 4px;
+  background: #eff4fc;
+  color: var(--blue);
+}
+.cs-service-symbol svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.6;
 }
 .cs-service h2 {
-  font-size: clamp(1.7rem, 2.15vw, 2.5rem);
-  margin-block: 14px 18px;
+  font-size: clamp(1.6rem, 2.05vw, 2.15rem);
+}
+.cs-service p {
+  margin-top: 12px;
+  max-width: 67ch;
+}
+.cs-service .cs-link {
+  margin-top: 8px;
+  justify-self: start;
 }
 .cs-service:target h2 {
   color: var(--navy);
+}
+.cs-service:target .cs-service-symbol {
+  background: var(--navy);
+  color: white;
 }
 .cs-job {
   padding-block: clamp(36px, 3.7vw, 62px) clamp(44px, 4.5vw, 76px);
@@ -1248,9 +1255,6 @@ body {
   .cs-feature .cs-wrap > div {
     margin-left: 54%;
   }
-  .cs-family {
-    aspect-ratio: 0.83;
-  }
   .cs-family p {
     font-size: 0.93rem;
   }
@@ -1260,9 +1264,6 @@ body {
   }
   .cs-footer {
     font-size: 0.83rem;
-  }
-  .cs-service {
-    grid-template-columns: 36% minmax(0, 1fr);
   }
   .cs-contact-grid {
     gap: 4%;
@@ -1369,15 +1370,7 @@ body {
     height: 25px;
   }
   .cs-family {
-    aspect-ratio: auto;
     padding: 18px;
-  }
-  .cs-family > svg {
-    right: 16px;
-    top: 16px;
-  }
-  .cs-family > span {
-    top: 17px;
   }
   .cs-family h3 {
     font-size: 1.23rem;
@@ -1415,9 +1408,6 @@ body {
   }
   .cs-services nav a:nth-last-child(2) {
     border-bottom: 1px solid var(--line);
-  }
-  .cs-service .cs-photo {
-    min-height: 260px;
   }
   .cs-contact-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
@@ -1590,25 +1580,16 @@ body {
   .cs-story,
   .cs-purpose,
   .cs-scope,
-  .cs-contact-grid,
-  .cs-service {
+  .cs-contact-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
   }
   .cs-family {
-    min-height: 0;
-    aspect-ratio: 1.23;
-    padding: 25px;
-  }
-  .cs-family > svg {
-    right: 24px;
-    top: 23px;
-  }
-  .cs-family > span {
-    top: 23px;
+    padding: 22px;
   }
   .cs-family h3 {
-    font-size: 1.48rem;
+    margin-top: 18px;
+    font-size: 1.38rem;
   }
   .cs-family p {
     max-width: 36ch;
@@ -1636,8 +1617,7 @@ body {
     max-width: 100%;
   }
   .cs-feature .cs-link,
-  .cs-story .cs-link,
-  .cs-service .cs-link {
+  .cs-story .cs-link {
     margin-top: 12px;
   }
   .cs-cta .cs-wrap {
@@ -1736,17 +1716,29 @@ body {
   .cs-services nav a svg {
     width: 14px;
   }
-  .cs-service .cs-photo {
-    min-height: 0;
-    aspect-ratio: 1.55;
+  .cs-service {
+    column-gap: 14px;
+  }
+  .cs-service-symbol {
+    grid-row: 1;
+    width: 44px;
+    height: 44px;
+  }
+  .cs-service-symbol svg {
+    width: 24px;
+    height: 24px;
   }
   .cs-service h2 {
-    margin: 9px 0 12px;
-    font-size: 1.72rem;
+    font-size: 1.45rem;
+    align-self: center;
+  }
+  .cs-service p,
+  .cs-service .cs-link {
+    grid-column: 1/-1;
   }
   .cs-service + .cs-service {
-    margin-top: 30px;
-    padding-top: 36px;
+    margin-top: 20px;
+    padding-top: 30px;
   }
   .cs-job {
     padding-block: 32px;
@@ -1816,7 +1808,6 @@ body {
     font-size: 0.79rem;
   }
   .cs-family {
-    aspect-ratio: 1.05;
     padding: 20px;
   }
   .cs-contact address a {

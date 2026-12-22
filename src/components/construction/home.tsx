@@ -19,15 +19,12 @@ export function ConstructionHome() {
           <TextLink href="/services">All services</TextLink>
         </div>
         <div className="cs-grid">
-          {families.map((item, i) => (
-            <Link key={item.id} href={"/services#" + item.id} className="cs-family cs-night">
-              <Photo photo={item.photo} />
-              <span>0{i + 1}</span>
-              <ArrowUpRight />
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.summary}</p>
-              </div>
+          {families.map(({ id, title, summary, icon: Icon }) => (
+            <Link key={id} href={"/services#" + id} className="cs-family">
+              <Icon className="cs-family-icon" aria-hidden="true" />
+              <ArrowUpRight aria-hidden="true" />
+              <h3>{title}</h3>
+              <p>{summary}</p>
             </Link>
           ))}
         </div>

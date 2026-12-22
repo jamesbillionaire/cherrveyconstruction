@@ -1,3 +1,4 @@
+import { HardHat, Hammer, Network, Server, Cctv, ClipboardCheck } from "lucide-react";
 import type { ProjectSlug } from "@/lib/projects";
 
 export type SitePhoto = { src: string; alt: string };
@@ -8,13 +9,9 @@ export const photos = {
   crew: photo("crew", "Two construction workers positioning steel reinforcement on a building site"),
   atrium: photo("atrium", "Daylight falling across the glass partitions of a finished office atrium"),
   cabinets: photo("cabinets", "Equipment cabinets and overhead cable trays in a data room"),
-  structure: photo("structure", "Concrete building frame with formwork and scaffolding"),
-  partitions: photo("partitions", "Metal studs and exposed services during an interior renovation"),
   concrete: photo("concrete", "Reinforced concrete columns and beams viewed from below"),
   plans: photo("plans", "A builder checking a floor plan against an interior space"),
   cranes: photo("cranes", "Tower cranes above a building site at sunset"),
-  patching: photo("patching", "Blue and yellow cables terminated in a communications rack"),
-  cameras: photo("cameras", "Outdoor security cameras mounted on a pole"),
   drawings: photo("drawings", "Architectural drawings laid out for review"),
 };
 
@@ -33,8 +30,8 @@ export const services = [
     nav: "General construction",
     summary: "Building and civil works for new facilities and extensions.",
     detail:
-      "We review the drawings, plan site access and sequence the trades. Site supervisors check materials and workmanship against the agreed specifications.",
-    photo: photos.structure,
+      "We handle building and civil works for new facilities and extensions. Our supervisors coordinate trades and check materials and workmanship against the plans.",
+    icon: HardHat,
   },
   {
     id: "facility-upgrades",
@@ -42,8 +39,8 @@ export const services = [
     nav: "Renovation & fit-out",
     summary: "Interior fit-outs, repairs and upgrades to existing facilities.",
     detail:
-      "We assess existing finishes, utilities and access routes before work starts. For occupied buildings, we agree on work areas and schedules with the people who use them.",
-    photo: photos.partitions,
+      "We renovate interiors and upgrade existing facilities. In occupied buildings, we agree on access routes and work schedules with your team before construction starts.",
+    icon: Hammer,
   },
   {
     id: "structured-cabling",
@@ -51,8 +48,8 @@ export const services = [
     nav: "Cabling & networks",
     summary: "Structured data cabling, network switches and wireless access.",
     detail:
-      "We plan cable routes, install and label outlets, terminate connections at patch panels and configure switches and wireless access points.",
-    photo: photos.patching,
+      "We plan cable routes, install and label data outlets, and connect them to patch panels. We also configure network switches and wireless access points.",
+    icon: Network,
   },
   {
     id: "data-room",
@@ -60,8 +57,8 @@ export const services = [
     nav: "Data rooms",
     summary: "Equipment cabinets, grounding and cable management.",
     detail:
-      "We prepare technical spaces, assemble racks and organize cabling so maintenance teams can identify and reach equipment.",
-    photo: photos.cabinets,
+      "We prepare technical rooms, install equipment racks and grounding, and organize cables so your team can trace connections during maintenance.",
+    icon: Server,
   },
   {
     id: "cctv-security",
@@ -69,8 +66,8 @@ export const services = [
     nav: "CCTV installation",
     summary: "Camera installation and upgrades to existing security systems.",
     detail:
-      "We review camera positions and cable routes with your team, then install the equipment and check the views and connections.",
-    photo: photos.cameras,
+      "We review camera locations and coverage with your team, install or upgrade equipment, and test each camera and its connection.",
+    icon: Cctv,
   },
   {
     id: "testing-commissioning",
@@ -78,8 +75,8 @@ export const services = [
     nav: "Testing & turnover",
     summary: "Commissioning, as-built drawings and operator training.",
     detail:
-      "We test the installed systems, walk your staff through their operation and turn over the records specified in the contract.",
-    photo: photos.drawings,
+      "We test the installed systems, train your staff and hand over the as-built drawings and records specified in your contract.",
+    icon: ClipboardCheck,
   },
 ] as const;
 
@@ -90,7 +87,6 @@ export const families = [
     ...services[2],
     title: "Building systems",
     summary: "Network cabling, data rooms and CCTV installations.",
-    photo: photos.cabinets,
   },
 ];
 export const workSteps = [

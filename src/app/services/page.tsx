@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { InnerHero, Photo, ProjectCta } from "@/components/construction/shared";
+import { InnerHero, ProjectCta } from "@/components/construction/shared";
 import { services, photos } from "@/lib/construction";
 import { pageMetadata } from "@/lib/seo";
 
@@ -32,19 +32,16 @@ export default function ServicesPage() {
           ))}
         </nav>
         <div>
-          {services.map((s, i) => (
-            <section id={s.id} key={s.id} className="cs-service">
-              <Photo photo={s.photo} priority={i === 0} />
-              <div>
-                <span className="cs-num">0{i + 1}</span>
-                <h2>{s.title}</h2>
-                <p>
-                  {s.summary} {s.detail}
-                </p>
-                <Link className="cs-link" href={"/contact?service=" + s.id + "#inquiry"}>
-                  Request a quote <ArrowUpRight />
-                </Link>
-              </div>
+          {services.map(({ id, title, detail, icon: Icon }) => (
+            <section id={id} key={id} className="cs-service">
+              <span className="cs-service-symbol" aria-hidden="true">
+                <Icon />
+              </span>
+              <h2>{title}</h2>
+              <p>{detail}</p>
+              <Link className="cs-link" href={"/contact?service=" + id + "#inquiry"}>
+                Request a quote <ArrowUpRight aria-hidden="true" />
+              </Link>
             </section>
           ))}
         </div>
