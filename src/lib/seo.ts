@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { site } from "@/lib/company";
 
-export const defaultTitle = `${site.shortName} Construction Services | Mindanao Contractor`;
+export const defaultTitle = `${site.shortName} Construction Services | General Contractor in Mindanao`;
 
 export const metadataBase = new URL(site.url);
 
@@ -44,6 +44,7 @@ export function organizationJsonLd() {
     name: site.name,
     legalName: site.legalName,
     url: site.url,
+    logo: new URL("/brand/cherrvey-logo.png", site.url).href,
     email: site.email,
     telephone: site.phones.map((phone) => phone.href.replace("tel:", "")),
     foundingDate: String(site.foundedYear),

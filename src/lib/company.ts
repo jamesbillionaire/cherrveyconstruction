@@ -2,10 +2,10 @@ export const site = {
   name: "CHERRVEY Construction Services",
   shortName: "CHERRVEY",
   legalName: "CHERRVEY Construction Services",
-  url: "https://cherrveyconstruction.com",
+  url: "https://www.cherrveyconstruction.com",
   domain: "cherrveyconstruction.com",
-  tagline: "Built to deliver.",
-  description: "CHERRVEY Construction Services delivers general construction, facility improvements and technical works for public and private projects in Mindanao.",
+  tagline: "Building across Mindanao.",
+  description: "CHERRVEY is a general contractor based in Misamis Oriental. We build and renovate facilities and install building systems for public and private clients across Mindanao.",
   foundedYear: 2021,
   founder: "Harvey John M. Pong",
   pcabNumber: "50206",
@@ -14,8 +14,8 @@ export const site = {
   address: { line: "Zone 12, Molugan", city: "El Salvador City", province: "Misamis Oriental", country: "Philippines", display: "Zone 12, Molugan, El Salvador City, Misamis Oriental" },
 } as const;
 
-export const mission = { title: "Mission", body: "Deliver quality construction and related services through skilled workmanship, professional collaboration and clear communication between office and site, supported by practical technology and attention to time, cost and client requirements." } as const;
-export const vision = { title: "Vision", body: "To become one of the region’s leading construction partners, recognised for workmanship, quality and commitment to its people, with the ambition to extend its services nationwide by 2033." } as const;
+export const mission = { title:"Our mission",body:"Give clients a clear scope, skilled crews and regular updates on cost, progress and workmanship." } as const;
+export const vision = { title:"Our vision",body:"Grow from our base in Mindanao to serve clients nationwide by 2033, while maintaining close supervision on every site." } as const;
 export const values = [
   { letter: "P", title: "Passion", body: "Take pride in the work and the care it requires." },
   { letter: "L", title: "Leadership", body: "Give clear direction and take responsibility." },

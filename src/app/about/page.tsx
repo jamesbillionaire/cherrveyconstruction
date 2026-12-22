@@ -1,18 +1,80 @@
-import { Container } from "@/components/layout/container";
-import { InnerHero, ProjectCta, TextLink } from "@/components/construction/shared";
-import { site, values } from "@/lib/company";
+import { Credentials, InnerHero, Photo, ProjectCta, TextLink } from "@/components/construction/shared";
+import { site, values, mission, vision } from "@/lib/company";
 import { photos, workSteps } from "@/lib/construction";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({ title: "About", description: "Meet CHERRVEY, a Mindanao-based contractor for general construction, facility improvements and technical works. Established in 2021.", path: "/about" });
+export const metadata = pageMetadata({
+  title: "About CHERRVEY",
+  description:
+    "Meet the general contractor based in El Salvador City, Misamis Oriental. Learn how CHERRVEY plans, supervises and turns over construction projects.",
+  path: "/about",
+});
 
 export default function AboutPage() {
-  return <main id="main" className="cs-site">
-    <InnerHero label="About us" title="Built on care. Backed by capability." description="A Mindanao-based contractor bringing building works, facility improvements and technical expertise together." photo={photos.construction} />
-    <section className="cs-section"><Container className="cs-story"><div><p className="cs-kicker">CHERRVEY Construction Services</p><h2>Local roots.<br />Hands-on delivery.</h2><div className="cs-story-year"><strong>{site.foundedYear}</strong><span>Established in<br />Misamis Oriental</span></div></div><div><p className="cs-story-lead">We build, improve and connect the spaces people rely on.</p><p>Based in El Salvador City, CHERRVEY delivers construction and related works for government, commercial and institutional clients. Skilled people, clear coordination and quality workmanship guide the way we work.</p><div className="cs-company-facts"><span>PCAB No. {site.pcabNumber}</span><TextLink href="/contact">Company inquiries</TextLink></div></div></Container></section>
-    <section className="cs-section cs-dark"><Container><div className="cs-section-head"><div><p className="cs-kicker">How we work</p><h2>Clear from start to finish.</h2></div></div><div className="cs-work-steps">{workSteps.map((step, index) => <article key={step.title}><span>0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></article>)}</div></Container></section>
-    <section className="cs-section"><Container><div className="cs-purpose"><article><p className="cs-kicker">Our mission</p><h2>Do the work well.</h2><p>Deliver quality workmanship and client satisfaction through skilled people, practical technology and close coordination between office and site.</p></article><article><p className="cs-kicker">Our vision</p><h2>Grow with purpose.</h2><p>Become a leading regional construction partner, recognised for quality and commitment to people, with the ambition to serve nationwide by 2033.</p></article></div></Container></section>
-    <section className="cs-section cs-paper"><Container className="cs-values-layout"><div><p className="cs-kicker">Our values</p><h2>PLOWING</h2><p className="cs-intro">The principles behind our work.</p></div><div className="cs-values">{values.map(value => <article key={value.letter}><span>{value.letter}</span><div><h3>{value.title}</h3><p>{value.body}</p></div></article>)}</div></Container></section>
-    <ProjectCta />
-  </main>;
+  return (
+    <main id="main" className="cs-site">
+      <InnerHero
+        title="About Cherrvey"
+        label="About Us"
+        description="A general contractor based in Misamis Oriental, serving public and private clients across Mindanao."
+        photo={photos.plans}
+      />
+      <Credentials />
+      <section className="cs-section cs-wrap cs-story">
+        <Photo photo={photos.crew} />
+        <div>
+          <p className="cs-eyebrow">Our company</p>
+          <h2>Rooted in Mindanao</h2>
+          <p>
+            {site.founder} founded CHERRVEY Construction Services in {site.foundedYear}. From our office
+            in El Salvador City, we manage building and civil works, renovations and technical
+            installations.
+          </p>
+          <p>
+            Our public sector work includes maintenance at the Port of Cagayan de Oro and upgrades to
+            government offices in Cagayan de Oro and Pagadian.
+          </p>
+          <TextLink href="/projects">Explore our projects</TextLink>
+        </div>
+      </section>
+      <section className="cs-process cs-night cs-section">
+        <div className="cs-wrap">
+          <p className="cs-eyebrow">How we work</p>
+          <h2>From site review to turnover</h2>
+          <ol>
+            {workSteps.map((step, i) => (
+              <li key={step.title}>
+                <span>0{i + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section className="cs-section cs-wrap cs-purpose">
+        <div>
+          {[mission, vision].map((item) => (
+            <div key={item.title}>
+              <h2>{item.title}</h2>
+              <p>{item.body}</p>
+            </div>
+          ))}
+        </div>
+        <div>
+          <p className="cs-eyebrow">Our values</p>
+          <h2>PLOWING</h2>
+          <div className="cs-values">
+            {values.map((v) => (
+              <details key={v.letter}>
+                <summary>{v.title}</summary>
+                <p>{v.body}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+      <ProjectCta />
+    </main>
+  );
 }

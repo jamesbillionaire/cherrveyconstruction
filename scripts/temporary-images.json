@@ -1,7 +1,80 @@
 [
-  { "file": "construction.jpg", "url": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?fit=crop&w=1440&q=78&fm=jpg", "provider": "Unsplash", "license": "https://unsplash.com/license", "use": "Illustrative construction photo; not a CHERRVEY site or team" },
-  { "file": "facility.jpg", "url": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?fit=crop&w=1280&q=76&fm=jpg", "provider": "Unsplash", "license": "https://unsplash.com/license", "use": "Illustrative facility photo; not CHERRVEY project photography" },
-  { "file": "cabling.jpg", "url": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?fit=crop&w=1280&q=76&fm=jpg", "provider": "Unsplash", "license": "https://unsplash.com/license", "use": "Illustrative cabling photo; not CHERRVEY project photography" },
-  { "file": "data-room.jpg", "url": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?fit=crop&w=1280&q=76&fm=jpg", "provider": "Unsplash", "license": "https://unsplash.com/license", "use": "Illustrative server-room photo; not CHERRVEY project photography" },
-  { "file": "security.jpg", "url": "https://images.pexels.com/photos/430208/pexels-photo-430208.jpeg?auto=compress&cs=tinysrgb&w=1280", "provider": "Pexels / Scott Webb", "source": "https://www.pexels.com/photo/two-gray-bullet-security-cameras-430208/", "license": "https://www.pexels.com/license/", "use": "Illustrative security-camera photo; not CHERRVEY project photography" }
+  {
+    "file": "crew.webp",
+    "photographer": "Wasif Ali",
+    "source": "https://unsplash.com/photos/construction-workers-in-hard-hats-and-safety-vests-on-site-fBtNXtM4o3k",
+    "license": "https://unsplash.com/license"
+  },
+  {
+    "file": "atrium.webp",
+    "photographer": "Bernd 📷 Dittrich",
+    "source": "https://unsplash.com/photos/a-view-of-a-building-with-a-lot-of-windows-3dil0Olji38",
+    "license": "https://unsplash.com/license"
+  },
+  {
+    "file": "cabinets.webp",
+    "photographer": "Taylor Vick",
+    "source": "https://unsplash.com/photos/server-room-with-network-cabinets-aWslrFhs1w4",
+    "license": "https://unsplash.com/license"
+  },
+  {
+    "file": "structure.webp",
+    "photographer": "Tícia Vesztergombi",
+    "source": "https://unsplash.com/photos/concrete-building-construction-with-scaffolding-yobd1X9zQr8",
+    "license": "https://unsplash.com/license"
+  },
+  {
+    "file": "partitions.webp",
+    "photographer": "Olek Buzunov",
+    "source": "https://unsplash.com/photos/interior-construction-with-metal-studs-and-exposed-ceiling-OuN-dH5v_vA",
+    "license": "https://unsplash.com/license"
+  },
+  {
+    "file": "port.webp",
+    "photographer": "Low Angle",
+    "source": "https://unsplash.com/photos/port-with-cranes-and-ship-at-sunset-mUVDxHMpQGY",
+    "license": "https://unsplash.com/license"
+  },
+  {
+    "file": "concrete.webp",
+    "photographer": "Shaturniano’s Photography",
+    "source": "https://unsplash.com/photos/concrete-pillars-and-beams-construction-ycR29rrEESQ",
+    "license": "https://unsplash.com/license"
+  },
+  {
+    "file": "plans.webp",
+    "photographer": "GN Group",
+    "source": "https://unsplash.com/photos/man-reviews-blueprints-at-construction-site-9gCRnfwSkwo",
+    "license": "https://unsplash.com/license"
+  },
+  {
+    "file": "cranes.webp",
+    "photographer": "Wenzy Wong",
+    "source": "https://unsplash.com/photos/silhouette-of-construction-site-at-sunset-with-sunset-MyavOUQ0hNw",
+    "license": "https://unsplash.com/license"
+  },
+  {
+    "file": "patching.webp",
+    "photographer": "Yuriy Vertikov",
+    "source": "https://unsplash.com/photos/a-rack-of-servers-with-wires-and-wires-attached-to-them-c-lSQecD9oI",
+    "license": "https://unsplash.com/license"
+  },
+  {
+    "file": "switches.webp",
+    "photographer": "Albert Stoynov",
+    "source": "https://unsplash.com/photos/a-close-up-of-a-network-with-wires-connected-to-it-dyUp7WPu5q4",
+    "license": "https://unsplash.com/license"
+  },
+  {
+    "file": "cameras.webp",
+    "photographer": "Nick Sokolov",
+    "source": "https://unsplash.com/photos/a-security-camera-attached-to-a-metal-pole-5nViCpP2L6w",
+    "license": "https://unsplash.com/license"
+  },
+  {
+    "file": "drawings.webp",
+    "photographer": "Marina Zvada",
+    "source": "https://unsplash.com/photos/architectural-blueprints-spread-out-on-a-surface-fNxmdlYHRm8",
+    "license": "https://unsplash.com/license"
+  }
 ]
