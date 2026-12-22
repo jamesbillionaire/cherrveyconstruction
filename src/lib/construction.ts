@@ -10,23 +10,12 @@ export const photos = {
   cabinets: photo("cabinets", "Equipment cabinets and overhead cable trays in a data room"),
   structure: photo("structure", "Concrete building frame with formwork and scaffolding"),
   partitions: photo("partitions", "Metal studs and exposed services during an interior renovation"),
-  port: photo("port", "Cranes beside a cargo vessel at sunset"),
   concrete: photo("concrete", "Reinforced concrete columns and beams viewed from below"),
   plans: photo("plans", "A builder checking a floor plan against an interior space"),
   cranes: photo("cranes", "Tower cranes above a building site at sunset"),
   patching: photo("patching", "Blue and yellow cables terminated in a communications rack"),
-  switches: photo("switches", "A network switch with active connections"),
   cameras: photo("cameras", "Outdoor security cameras mounted on a pole"),
   drawings: photo("drawings", "Architectural drawings laid out for review"),
-};
-
-// Stock photography is illustrative. Do not imply these are the actual project sites.
-export const projectPhotos: Record<ProjectSlug, SitePhoto> = {
-  "csc-network-rehabilitation": photos.patching,
-  "ppa-structured-cabling": photos.port,
-  "dti-cctv-it-room": photos.cameras,
-  "ppa-data-room": photos.cabinets,
-  "emb-region-ix-data-network": photos.switches,
 };
 
 export const projectTitles: Record<ProjectSlug, string> = {

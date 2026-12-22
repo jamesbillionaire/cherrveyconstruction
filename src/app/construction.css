@@ -194,18 +194,6 @@ body {
 .cs-hero-image img {
   object-fit: cover;
 }
-.cs-photo figcaption {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  background: #071433c9;
-  padding: 3px 8px;
-  color: #fff;
-  font-size: 0.67rem;
-  line-height: 1.4;
-  border-radius: 2px;
-  font-weight: 600;
-}
 .cs-header {
   position: sticky;
   z-index: 40;
@@ -529,7 +517,6 @@ body {
 .cs-family,
 .cs-story .cs-photo,
 .cs-service .cs-photo,
-.cs-job .cs-photo,
 .cs-contact .cs-photo {
   border-radius: 5px;
   overflow: hidden;
@@ -602,14 +589,12 @@ body {
 .cs-feature h2 + p,
 .cs-story h2 + p,
 .cs-purpose h2 + p,
-.cs-job h1 + p,
 .cs-contact h1 + p {
   font-size: 1.075rem;
   margin-top: 24px;
   line-height: 1.75;
 }
 .cs-feature h2 + p,
-.cs-job h1 + p,
 .cs-process li p {
   color: #d8e2f1;
 }
@@ -832,8 +817,7 @@ body {
 .cs-back:hover {
   text-decoration: underline;
 }
-.cs-inner h1 + p,
-.cs-job h1 + p {
+.cs-inner h1 + p {
   max-width: min(505px, 44vw);
   margin-top: 18px;
   font-size: clamp(1.02rem, 1.3vw, 1.2rem);
@@ -843,8 +827,7 @@ body {
 .cs-story,
 .cs-purpose,
 .cs-scope,
-.cs-contact-grid,
-.cs-job .cs-wrap {
+.cs-contact-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8%;
@@ -888,8 +871,7 @@ body {
 }
 .cs-purpose,
 .cs-scope,
-.cs-contact-grid,
-.cs-job .cs-wrap {
+.cs-contact-grid {
   align-items: start;
 }
 .cs-purpose {
@@ -999,22 +981,20 @@ body {
   color: var(--navy);
 }
 .cs-job {
-  padding-block: clamp(54px, 5vw, 85px);
-}
-.cs-job .cs-wrap {
-  align-items: center;
-  gap: 6%;
+  padding-block: clamp(36px, 3.7vw, 62px) clamp(44px, 4.5vw, 76px);
 }
 .cs-back {
   width: fit-content;
-  margin-bottom: 46px;
+  margin-bottom: 36px;
 }
 .cs-job h1 {
-  font-size: clamp(2.4rem, 4.15vw, 4.5rem);
+  font-size: clamp(2.4rem, 3.95vw, 4.15rem);
 }
-.cs-job .cs-photo {
-  height: 100%;
-  min-height: 340px;
+.cs-job h1 + p {
+  max-width: 72ch;
+  margin-top: 18px;
+  font-size: clamp(1rem, 1.28vw, 1.18rem);
+  color: #d8e2f1;
 }
 .cs-job .cs-eyebrow {
   font-size: 0.68rem;
@@ -1610,7 +1590,6 @@ body {
   .cs-story,
   .cs-purpose,
   .cs-scope,
-  .cs-job .cs-wrap,
   .cs-contact-grid,
   .cs-service {
     grid-template-columns: minmax(0, 1fr);
@@ -1649,7 +1628,6 @@ body {
   .cs-story h2 + p,
   .cs-story p + p,
   .cs-purpose h2 + p,
-  .cs-job h1 + p,
   .cs-contact h1 + p,
   .cs-inner h1 + p {
     font-size: 1rem;
@@ -1717,7 +1695,6 @@ body {
   .cs-story,
   .cs-purpose,
   .cs-scope,
-  .cs-job .cs-wrap,
   .cs-contact-grid {
     gap: 32px;
   }
@@ -1773,10 +1750,6 @@ body {
   }
   .cs-job {
     padding-block: 32px;
-  }
-  .cs-job .cs-photo {
-    min-height: 0;
-    aspect-ratio: 1.6;
   }
   .cs-back {
     margin-bottom: 30px;

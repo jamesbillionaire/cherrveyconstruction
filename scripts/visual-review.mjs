@@ -45,13 +45,19 @@ try {
       assert.deepEqual(broken, [], "Broken images");
       assert.deepEqual(errors, [], "Uncaught runtime errors");
       const images = await page.locator('main img[src*="/images/temporary/"]').count();
-      if (route !== "/contact/") assert(images > 0, "Temporary imagery is missing");
+      const projectDetail = route.startsWith("/projects/") && route !== "/projects/";
+      if (projectDetail) {
+        assert.equal(await page.locator("main img, main picture, main figure").count(), 0, "Project details must remain photo-free");
+        assert.equal(await page.locator(".cs-job h1").count(), 1, "Missing project title");
+      } else if (route !== "/contact/") {
+        assert(images > 0, "Temporary imagery is missing");
+        assert.equal(await page.locator("main :is(.cs-hero-image, .cs-inner-image) img").count(), 1, "Missing main page header photo");
+      }
       if (route === "/" || route.startsWith("/projects/")) {
         const expected = route === "/" ? 3 : route === "/projects/" ? 5 : 2;
         const list = page.locator("main .cs-project-list");
         assert.equal(await list.locator('a[href^="/projects/"]').count(), expected, "Missing project links");
         assert.equal(await list.locator("img, picture, figure").count(), 0, "Project rows should be text only");
-        assert.equal(await page.locator("main :is(.cs-hero-image, .cs-inner-image, .cs-job) img").count(), 1, "Missing header photo");
       }
       const oldEmail = await page.locator('a[href*="cherrveyconstruction@gmail.com"]').count();
       assert.equal(oldEmail, 0, "Old contact address is still present");

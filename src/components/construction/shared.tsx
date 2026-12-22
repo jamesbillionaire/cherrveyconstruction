@@ -32,12 +32,10 @@ export function Photo({
   photo,
   className = "",
   priority = false,
-  project = false,
 }: {
   photo: SitePhoto;
   className?: string;
   priority?: boolean;
-  project?: boolean;
 }) {
   return (
     <figure className={"cs-photo " + className}>
@@ -48,7 +46,6 @@ export function Photo({
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
       />
-      {project && <figcaption>Illustrative photo</figcaption>}
     </figure>
   );
 }

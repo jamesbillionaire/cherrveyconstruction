@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowLeft, Check } from "lucide-react";
 import { notFound } from "next/navigation";
-import { Photo, ProjectCta, ProjectList, TextLink } from "@/components/construction/shared";
-import { projectPhotos, projectTitles } from "@/lib/construction";
+import { ProjectCta, ProjectList, TextLink } from "@/components/construction/shared";
+import { projectTitles } from "@/lib/construction";
 import { getProject, getRelatedProjects, PROJECT_SLUGS } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";
 
@@ -36,15 +36,12 @@ export default async function ProjectPage({ params }: Props) {
     <main id="main" className="cs-site">
       <section className="cs-job cs-night">
         <div className="cs-wrap">
-          <div>
-            <Link className="cs-back" href="/projects">
-              <ArrowLeft /> All projects
-            </Link>
-            <p className="cs-eyebrow">{project.clientShort}</p>
-            <h1>{projectTitles[project.slug]}</h1>
-            <p>{project.summary}</p>
-          </div>
-          <Photo photo={projectPhotos[project.slug]} project priority />
+          <Link className="cs-back" href="/projects">
+            <ArrowLeft /> All projects
+          </Link>
+          <p className="cs-eyebrow">{project.clientShort}</p>
+          <h1>{projectTitles[project.slug]}</h1>
+          <p>{project.summary}</p>
         </div>
       </section>
       <section className="cs-section cs-wrap cs-scope">
